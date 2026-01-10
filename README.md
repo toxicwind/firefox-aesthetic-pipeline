@@ -85,7 +85,7 @@ graph TB
         REST[🌐 FastAPI Server]
         WS[⚡ WebSocket]
     end
-    
+
     subgraph "emergent_api Core"
         SHELL[shell_ops]
         E2E[e2e_ops]
@@ -93,22 +93,22 @@ graph TB
         HIG[hig_ops]
         CSS[css_manager]
     end
-    
+
     subgraph "Firefox Runtime"
         PROFILE[Liquid Profile]
         PREFS[user.js]
         CHROME[userChrome.css]
     end
-    
+
     CLI --> SHELL
     REST --> E2E
     WS --> CSS
-    
+
     SHELL --> PROFILE
     HIG --> CHROME
     CSS --> CHROME
     FORENSICS --> PREFS
-    
+
     style CLI fill:#8b5cf6
     style REST fill:#06b6d4
     style WS fill:#10b981
