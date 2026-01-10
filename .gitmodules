@@ -1,0 +1,3 @@
+[submodule "vendor/WhiteSur-firefox-theme"]
+	path = vendor/WhiteSur-firefox-theme
+	url = https://github.com/toxic/WhiteSur-firefox-theme
