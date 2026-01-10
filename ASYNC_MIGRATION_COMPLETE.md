@@ -1,8 +1,8 @@
 # CHRONOS-FORGE: ASYNC MIGRATION COMPLETE
 ## Emergency Firefox Crash Fix + Repo-Wide Async Conversion
 
-**Date:** 2026-01-09  
-**Trigger:** Firefox crash (`ElementAt(aIndex=0, aLength=0)`)  
+**Date:** 2026-01-09
+**Trigger:** Firefox crash (`ElementAt(aIndex=0, aLength=0)`)
 **Root Cause:** Synchronous blocking operations causing WebRender thread starvation
 
 ---
@@ -109,14 +109,14 @@ All CLI commands and API endpoints must use `asyncio.run()`:
 # OLD (BLOCKING)
 def main():
     result = run_sync_operation()
-    
+
 if __name__ == '__main__':
     main()
 
 # NEW (ASYNC)
 async def main():
     result = await run_async_operation()
-    
+
 if __name__ == '__main__':
     asyncio.run(main())
 ```

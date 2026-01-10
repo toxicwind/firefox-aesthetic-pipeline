@@ -1,7 +1,7 @@
 # ASYNC MIGRATION AUDIT — CHRONOS EMERGENCY PATCH v13.1
 
-**Initiated:** 2026-01-09T00:00:00Z  
-**Status:** CRITICAL — Firefox crash correlated with sync/async mismatch  
+**Initiated:** 2026-01-09T00:00:00Z
+**Status:** CRITICAL — Firefox crash correlated with sync/async mismatch
 **MozCrashReason:** `ElementAt(aIndex = 0, aLength = 0)` — index violation from race condition
 
 ---
@@ -16,7 +16,7 @@
    - `compute_diff()` → subprocess.run (BLOCKS)
    - `check_new_minidumps()` → os.listdir (BLOCKS I/O)
 
-2. **`firefox_launcher.py`** 
+2. **`firefox_launcher.py`**
    - `kill_all_firefox()` → subprocess.run (BLOCKS)
    - `launch_firefox()` → subprocess.Popen without async wrapper
 
