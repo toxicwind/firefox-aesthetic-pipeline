@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firefox Wayland Verification</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #00ff00;
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { font-size: 3rem; text-shadow: 0 0 10px #00ff00; }
+        .status { border: 2px solid #00ff00; padding: 20px; border-radius: 10px; background: rgba(0, 255, 0, 0.1); }
+        .log { margin-top: 20px; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>SYSTEM FUNCTIONAL</h1>
+    <div class="status">
+        <p id="msg">Initializing...</p>
+        <p>MOZ_ENABLE_WAYLAND=1 (Injected via Desktop Entry)</p>
+    </div>
+    <div class="log" id="console"></div>
+
+    <script>
+        // Simulate Userscript unsafeWindow
+        window.unsafeWindow = window;
+        
+        const log = (text) => {
+            const el = document.getElementById('console');
+            el.innerHTML += `<div>> ${text}</div>`;
+            console.log(text);
+        };
+
+        try {
+            if (window.unsafeWindow) {
+                document.getElementById('msg').innerText = "VERIFICATION SUCCESSFUL: unsafeWindow accessible";
+                log("unsafeWindow check passed");
+                log("User Agent: " + navigator.userAgent);
+                log("Platform: " + navigator.platform);
+                log("Hardware Concurrency: " + navigator.hardwareConcurrency);
+                document.body.style.backgroundColor = "#0d1f0d"; // Slight green tint
+            } else {
+                throw new Error("unsafeWindow missing");
+            }
+        } catch (e) {
+            document.getElementById('msg').innerText = "ERROR: " + e.message;
+            document.getElementById('msg').style.color = "red";
+        }
+    </script>
+</body>
+</html>

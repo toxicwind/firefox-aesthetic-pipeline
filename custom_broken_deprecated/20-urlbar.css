@@ -1,0 +1,35 @@
+/* ════════════════════════════════════════════════════════
+   AERO SEQUOIA URLBAR (v4.0 - Clean Center)
+   ════════════════════════════════════════════════════════ */
+
+#nav-bar {
+    margin: 10px 100px !important;
+    /* Fixed margins for better predictability */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#urlbar-background {
+    background: var(--lg-glass-opaque) !important;
+    border: 1px solid var(--lg-border) !important;
+    border-radius: var(--urlbar-rounding) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: var(--lg-blur) !important;
+}
+
+#urlbar-input {
+    color: var(--lg-text-primary) !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+#urlbar[focused="true"] #urlbar-input {
+    text-align: left !important;
+}
+
+#urlbar[focused="true"]>#urlbar-background {
+    border-color: var(--lg-accent) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(0, 113, 227, 0.2) !important;
+}

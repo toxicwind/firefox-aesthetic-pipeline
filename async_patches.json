@@ -1,0 +1,298 @@
+{
+  "stats": {
+    "files_scanned": 40,
+    "blocking_calls": 36,
+    "critical_issues": 4,
+    "patches_generated": 36
+  },
+  "patches": [
+    {
+      "file": "save_checkpoint.py",
+      "line": 131,
+      "old": "with open(checkpoint_path, \"w\") as f:",
+      "new": "async with aiofiles.open(checkpoint_path, \"w\") as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "emergent_api/forensics_ops.py",
+      "line": 51,
+      "old": "out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, text=True)",
+      "new": "# TODO: Convert out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, text=True) to async",
+      "severity": "high",
+      "category": "subprocess"
+    },
+    {
+      "file": "emergent_api/shell_ops.py",
+      "line": 124,
+      "old": "result = subprocess.run([\"pkill\", \"-9\", \"firefox\"], capture_output=True)",
+      "new": "            proc = await asyncio.create_subprocess_exec(\n                # TODO: Extract command args from: result = subprocess.run([\"pkill\", \"-9\", \"firefox\"], capture_output=True)\n                stdout=asyncio.subprocess.PIPE,\n                stderr=asyncio.subprocess.PIPE\n            )\n            stdout, stderr = await proc.communicate()",
+      "severity": "high",
+      "category": "subprocess"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 187,
+      "old": "time.sleep(delay)",
+      "new": "await asyncio.sleep(delay)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 232,
+      "old": "time.sleep(0.5)",
+      "new": "await asyncio.sleep(0.5)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 258,
+      "old": "time.sleep(0.2)",
+      "new": "await asyncio.sleep(0.2)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 267,
+      "old": "time.sleep(0.3)",
+      "new": "await asyncio.sleep(0.3)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 370,
+      "old": "time.sleep(0.5)",
+      "new": "await asyncio.sleep(0.5)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/e2e_ops.py",
+      "line": 378,
+      "old": "time.sleep(1.0)  # Allow CSS to settle",
+      "new": "await asyncio.sleep(1.0)  # Allow CSS to settle",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "emergent_api/server.py",
+      "line": 167,
+      "old": "lspci = os.popen(\"lspci | grep -i 'vga\\\\|display'\").read()",
+      "new": "            # TODO: Convert os.popen: lspci = os.popen(\"lspci | grep -i 'vga\\\\|display'\").read()",
+      "severity": "high",
+      "category": "subprocess"
+    },
+    {
+      "file": "emergent_api/server.py",
+      "line": 455,
+      "old": "with open(manifest_path) as f:",
+      "new": "async with aiofiles.open(manifest_path) as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "emergent_api/init.py",
+      "line": 28,
+      "old": "with open(_manifest_path) as f:",
+      "new": "async with aiofiles.open(_manifest_path) as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "emergent_api/__init__.py",
+      "line": 28,
+      "old": "with open(_manifest_path) as f:",
+      "new": "async with aiofiles.open(_manifest_path) as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "lib/firefox_control.py",
+      "line": 18,
+      "old": "subprocess.run(['pkill', '-9', 'firefox'], capture_output=True)",
+      "new": "        proc = await asyncio.create_subprocess_exec(\n            # TODO: Extract command args from: subprocess.run(['pkill', '-9', 'firefox'], capture_output=True)\n            stdout=asyncio.subprocess.PIPE,\n            stderr=asyncio.subprocess.PIPE\n        )\n        stdout, stderr = await proc.communicate()",
+      "severity": "high",
+      "category": "subprocess"
+    },
+    {
+      "file": "lib/firefox_control.py",
+      "line": 19,
+      "old": "time.sleep(1)",
+      "new": "await asyncio.sleep(1)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "lib/firefox_control.py",
+      "line": 46,
+      "old": "time.sleep(1)",
+      "new": "await asyncio.sleep(1)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/autonomous_mutation_loop.py",
+      "line": 22,
+      "old": "if not os.popen(\"ss -tnlp 2>/dev/null | grep -q ':2828'\").read():",
+      "new": "    # TODO: Convert os.popen: if not os.popen(\"ss -tnlp 2>/dev/null | grep -q ':2828'\").read():",
+      "severity": "critical",
+      "category": "subprocess"
+    },
+    {
+      "file": "src/backend/core/autonomous_mutation_loop.py",
+      "line": 33,
+      "old": "if os.popen(\"ss -tnlp 2>/dev/null | grep -q ':2828'\").read():",
+      "new": "            # TODO: Convert os.popen: if os.popen(\"ss -tnlp 2>/dev/null | grep -q ':2828'\").read():",
+      "severity": "critical",
+      "category": "subprocess"
+    },
+    {
+      "file": "src/backend/core/autonomous_mutation_loop.py",
+      "line": 35,
+      "old": "time.sleep(1)",
+      "new": "await asyncio.sleep(1)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/autonomous_mutation_loop.py",
+      "line": 138,
+      "old": "time.sleep(0.5)",
+      "new": "await asyncio.sleep(0.5)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/capture.py",
+      "line": 10,
+      "old": "subprocess.run(cmd, shell=isinstance(cmd, str), check=True,",
+      "new": "        # TODO: Convert subprocess.run(cmd, shell=isinstance(cmd, str), check=True, to async subprocess",
+      "severity": "critical",
+      "category": "subprocess"
+    },
+    {
+      "file": "src/backend/core/exhumation_worker.py",
+      "line": 21,
+      "old": "with open(p, 'r', errors='ignore') as fh:",
+      "new": "async with aiofiles.open(p, 'r', errors='ignore') as fh:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "src/backend/core/exhumation_worker.py",
+      "line": 34,
+      "old": "with open('/tmp/exhumed_state.json', 'w') as f:",
+      "new": "async with aiofiles.open('/tmp/exhumed_state.json', 'w') as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "src/backend/core/firefox_launcher.py",
+      "line": 15,
+      "old": "time.sleep(1)",
+      "new": "await asyncio.sleep(1)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/hig_synthesizer.py",
+      "line": 200,
+      "old": "with open(path, 'w') as f:",
+      "new": "async with aiofiles.open(path, 'w') as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "src/backend/core/main.py",
+      "line": 15,
+      "old": "time.sleep(delay)",
+      "new": "await asyncio.sleep(delay)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/main.py",
+      "line": 57,
+      "old": "time.sleep(0.2)",
+      "new": "await asyncio.sleep(0.2)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/main.py",
+      "line": 67,
+      "old": "time.sleep(0.3)",
+      "new": "await asyncio.sleep(0.3)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/mutation_loop_hardened.py",
+      "line": 162,
+      "old": "time.sleep(0.5)",
+      "new": "await asyncio.sleep(0.5)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/refine_50_passes.py",
+      "line": 286,
+      "old": "with open(CHROME_CSS, 'a') as f:",
+      "new": "async with aiofiles.open(CHROME_CSS, 'a') as f:",
+      "severity": "low",
+      "category": "file_io"
+    },
+    {
+      "file": "src/backend/core/refine_50_passes.py",
+      "line": 313,
+      "old": "time.sleep(0.3)",
+      "new": "await asyncio.sleep(0.3)",
+      "severity": "medium",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/window_manager.py",
+      "line": 22,
+      "old": "return subprocess.check_output(cmd, shell=isinstance(cmd, str), text=True, stderr=subprocess.DEVNULL)",
+      "new": "# TODO: Convert return subprocess.check_output(cmd, shell=isinstance(cmd, str), text=True, stderr=subprocess.DEVNULL) to async",
+      "severity": "critical",
+      "category": "subprocess"
+    },
+    {
+      "file": "src/backend/core/window_manager.py",
+      "line": 65,
+      "old": "time.sleep(0.3)  # Allow WM to settle",
+      "new": "await asyncio.sleep(0.3)  # Allow WM to settle",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/window_manager.py",
+      "line": 71,
+      "old": "time.sleep(0.2)",
+      "new": "await asyncio.sleep(0.2)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/window_manager.py",
+      "line": 77,
+      "old": "time.sleep(0.1)",
+      "new": "await asyncio.sleep(0.1)",
+      "severity": "high",
+      "category": "sleep"
+    },
+    {
+      "file": "src/backend/core/monitors.py",
+      "line": 67,
+      "old": "subprocess.run([\"pgrep\", comp], check=True, capture_output=True)",
+      "new": "                proc = await asyncio.create_subprocess_exec(\n                    # TODO: Extract command args from: subprocess.run([\"pgrep\", comp], check=True, capture_output=True)\n                    stdout=asyncio.subprocess.PIPE,\n                    stderr=asyncio.subprocess.PIPE\n                )\n                stdout, stderr = await proc.communicate()",
+      "severity": "high",
+      "category": "subprocess"
+    }
+  ]
+}

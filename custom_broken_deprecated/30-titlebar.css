@@ -1,0 +1,54 @@
+/* ════════════════════════════════════════════════════════
+   TITLEBAR & WINDOW CONTROLS
+   Right-aligned circular buttons (macOS-style)
+   ════════════════════════════════════════════════════════ */
+
+#TabsToolbar {
+    visibility: visible !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+}
+
+.titlebar-buttonbox-container,
+.titlebar-buttonbox {
+    display: flex !important;
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    z-index: 9999 !important;
+}
+
+.titlebar-button {
+    border-radius: 50% !important;
+    margin-left: 6px !important;
+    padding: 8px !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: var(--lg-glass) !important;
+    border: 1px solid var(--lg-border) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-button:hover {
+    background: var(--lg-glass-hover) !important;
+}
+
+.titlebar-close {
+    background: rgba(255, 95, 87, 0.2) !important;
+}
+
+.titlebar-close:hover {
+    background: #FF5F57 !important;
+    color: white !important;
+}
+
+.titlebar-spacer {
+    display: none !important;
+}
+
+#titlebar {
+    appearance: none !important;
+    background: transparent !important;
+}

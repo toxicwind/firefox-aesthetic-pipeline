@@ -1,0 +1,47 @@
+/* ════════════════════════════════════════════════════════
+   LIQUID GLASS ENGINE STABILIZATION (v2.0)
+   Removing background residues and fixing layout glitches
+   ════════════════════════════════════════════════════════ */
+
+/* Remove standard toolbox borders and backgrounds */
+#navigator-toolbox {
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Fix sidebar/browser gap */
+#browser {
+    background-color: transparent !important;
+}
+
+#nav-bar {
+    --toolbarbutton-border-radius: 8px !important;
+    --toolbarbutton-inner-padding: 6px !important;
+}
+
+/* Tab Bar Override - Ensure minimal vertical footprint */
+#TabsToolbar {
+    min-height: 0 !important;
+    max-height: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Sidebar Header Alignment */
+#sidebar-header {
+    border-bottom: 1px solid var(--lg-border-subtle) !important;
+    color: var(--lg-text-primary) !important;
+    font-size: 1.1em !important;
+    font-weight: 600 !important;
+}
+
+/* Text Smoothing (Mac Style) */
+* {
+    -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Remove button borders that feel "broken" */
+.toolbarbutton-1,
+.toolbarbutton-badge-stack {
+    border: none !important;
+    box-shadow: none !important;
+}

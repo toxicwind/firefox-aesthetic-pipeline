@@ -1,0 +1,37 @@
+:root {
+  /* Apple Sequoia Silver - Refined Glass */
+  /* Alpha 0.65 suggests significant transparency */
+  --lg-glass: rgba(255, 255, 255, 0.65) !important;
+  --lg-glass-opaque: rgba(255, 255, 255, 0.95) !important;
+  --lg-glass-hover: rgba(255, 255, 255, 0.8) !important;
+  --lg-border: rgba(0, 0, 0, 0.1) !important;
+  
+  /* Text Contrasts */
+  --lg-text-primary: #1d1d1f !important;
+  --lg-text-secondary: #86868b !important;
+  
+  /* Accent & Blur */
+  --lg-accent: #0071e3 !important;
+  --lg-blur: blur(60px) saturate(250%) !important;
+  
+  /* Dimensions - Restoring Rounding */
+  --sidebar-width: 260px !important;
+  --urlbar-rounding: 14px !important;
+  --button-rounding: 12px !important;
+}
+
+/* Global Transparency Enforcement */
+#main-window, #navigator-toolbox, #browser, #appcontent, 
+#tabbrowser-tabpanels, #tabbrowser-tabbox, #sidebar-box,
+#sidebar-main, #sidebar-header {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure bright text on dark mode or vice versa? 
+   With White glass, we want Dark text. */
+:root {
+  --toolbar-bgcolor: transparent !important;
+  --lwt-text-color: var(--lg-text-primary) !important;
+  color: var(--lg-text-primary) !important;
+}

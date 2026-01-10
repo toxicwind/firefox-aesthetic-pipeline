@@ -1,0 +1,34 @@
+/* LIQUID MONTEREY (IVE-WINDOWS HYBRID) - minimal Jony-Ive inspired layer */
+@import "other/white-sur-monterey.css";
+
+:root {
+    /* Minimal, low-cost glass and subtle blur for stability */
+    --lg-glass: rgba(255, 255, 255, 0.92) !important;
+    --lg-blur: blur(12px) saturate(120%) !important;
+    --content-roundness: 16px !important;
+    --window-control-offset: 10px;
+}
+
+/* Conservative transparency & reduced GPU pressure */
+#main-window, #navigator-toolbox, #sidebar-box, .tab-background {
+    background: linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.02)) !important;
+    backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Minimal titlebar: keep default positioning to avoid layout races */
+.titlebar-buttonbox-container {
+    position: relative !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    height: 40px !important;
+    z-index: 999 !important;
+}
+
+.titlebar-buttonbox { margin-right: var(--window-control-offset) !important; }
+
+/* Gentle navbar offset to avoid accidental overlap */
+#nav-bar { margin-right: 100px !important; }
+
+/* Sidebar Verticality */
+#sidebar-header { display: none !important; }

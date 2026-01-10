@@ -1,0 +1,37 @@
+/* ════════════════════════════════════════════════════════
+   APPLE HIG SIDEBAR — FROSTED TILE
+   ════════════════════════════════════════════════════════ */
+
+#sidebar-box {
+    background: var(--lg-glass) !important;
+    backdrop-filter: var(--lg-blur) !important;
+    border-right: 1px solid var(--lg-border) !important;
+    min-width: var(--sidebar-width) !important;
+    transition: min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: inset -5px 0 15px rgba(255, 255, 255, 0.05) !important;
+}
+
+#sidebar {
+    background: transparent !important;
+}
+
+/* Sidebar splitter polish */
+#sidebar-splitter {
+    width: 1px !important;
+    background-color: var(--lg-border) !important;
+    opacity: 0.5;
+    border: none !important;
+}
+
+/* High Contrast Header */
+#sidebar-header {
+    font-weight: 600 !important;
+    color: #333 !important;
+    padding: 12px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    #sidebar-header {
+        color: #eee !important;
+    }
+}

@@ -1,0 +1,55 @@
+/* HIG Components - Tabs, Toolbar, Buttons
+ * Component-level overrides following Apple HIG
+ */
+
+/* Toolbar - Flat, minimal, clear hierarchy */
+#navigator-toolbox,
+#titlebar {
+  background-color: var(--hig-white) !important;
+  border-bottom: 1px solid var(--hig-separator) !important;
+  padding: var(--hig-spacing-4) var(--hig-spacing-8) !important;
+  backdrop-filter: none !important;
+}
+
+/* Tabs - Rounded, subtle selection state */
+.tabbrowser-tab {
+  padding: var(--hig-spacing-4) var(--hig-spacing-12) !important;
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+.tab-background {
+  border-radius: var(--hig-radius-md) !important;
+  border: 1px solid transparent !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background-color: var(--hig-accent-active) !important;
+  border-color: var(--hig-accent) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: var(--hig-accent-hover) !important;
+}
+
+/* Buttons - Rounded, consistent padding */
+.toolbarbutton-1 {
+  padding: var(--hig-spacing-4) !important;
+  border-radius: var(--hig-radius-lg) !important;
+}
+
+.toolbarbutton-1:hover {
+  background-color: var(--hig-accent-hover) !important;
+}
+
+/* URL Bar - Harmonious spacing */
+#urlbar {
+  border-radius: var(--hig-radius-lg) !important;
+}
+
+/* Spacing Harmony - Consistent gaps */
+#TabsToolbar,
+.toolbar {
+  padding: var(--hig-spacing-4) var(--hig-spacing-8) !important;
+  gap: var(--hig-spacing-4) !important;
+}

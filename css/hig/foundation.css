@@ -1,0 +1,50 @@
+/* HIG Foundation - Core Variables & Base Rules
+ * Apple Human Interface Guidelines inspired design system
+ */
+
+:root {
+  /* Apple HIG Color Palette */
+  --hig-accent: #007AFF;
+  --hig-accent-hover: rgba(0, 122, 255, 0.08);
+  --hig-accent-active: rgba(0, 122, 255, 0.12);
+  --hig-white: #FFFFFF;
+  --hig-gray-50: #F8F8F8;
+  --hig-gray-100: #F5F5F5;
+  --hig-gray-200: #E8E8E8;
+  --hig-gray-800: #333333;
+  --hig-separator: rgba(0, 0, 0, 0.06);
+  --hig-separator-strong: rgba(0, 0, 0, 0.12);
+  
+  /* Apple HIG Spacing Scale (8px base) */
+  --hig-spacing-2: 2px;
+  --hig-spacing-4: 4px;
+  --hig-spacing-8: 8px;
+  --hig-spacing-12: 12px;
+  --hig-spacing-16: 16px;
+  --hig-spacing-24: 24px;
+  --hig-spacing-32: 32px;
+  
+  /* Apple HIG Border Radii */
+  --hig-radius-sm: 4px;
+  --hig-radius-md: 6px;
+  --hig-radius-lg: 8px;
+  --hig-radius-xl: 12px;
+  
+  /* Typography (San Francisco-inspired) */
+  --hig-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hig-font-weight-regular: 400;
+  --hig-font-weight-medium: 500;
+  --hig-font-weight-semibold: 600;
+}
+
+/* Remove aggressive shadows (HIG principle: clarity through layering, not heavy shadows) */
+* {
+  box-shadow: none !important;
+}
+
+/* Subtle elevation through borders instead of shadows */
+.panel,
+.tooltip,
+menupopup {
+  border: 1px solid var(--hig-separator) !important;
+}

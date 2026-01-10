@@ -1,0 +1,73 @@
+/* ════════════════════════════════════════════════════════
+   PHASE 5: HAPTIC SMOOTHNESS & TRANSITIONS
+   Implementing 3D transforms, spring physics, and micro-interactions
+   ════════════════════════════════════════════════════════ */
+
+/* 1. Global Spring Physics */
+:root {
+    --lg-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --lg-bezier-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --lg-fast: 150ms;
+    --lg-medium: 300ms;
+}
+
+/* 2. URLBar Haptics */
+#urlbar {
+    transition: transform var(--lg-medium) var(--lg-spring), width var(--lg-medium) var(--lg-bezier-smooth) !important;
+}
+
+#urlbar-background {
+    transition: background-color var(--lg-medium) var(--lg-bezier-smooth),
+        border-color var(--lg-medium) var(--lg-bezier-smooth),
+        box-shadow var(--lg-medium) var(--lg-bezier-smooth) !important;
+}
+
+#urlbar[focused="true"] {
+    transform: translateY(2px) scale(1.02) !important;
+}
+
+/* 3. Sidebar Interaction Flow */
+#sidebar-box {
+    transition: min-width var(--lg-medium) var(--lg-bezier-smooth),
+        transform var(--lg-medium) var(--lg-bezier-smooth) !important;
+}
+
+#sidebar-header {
+    transition: opacity var(--lg-fast) var(--lg-bezier-smooth) !important;
+}
+
+/* 4. Glass Panel Entry Animation */
+@keyframes glass-reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.98) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#navigator-toolbox {
+    animation: glass-reveal var(--lg-medium) var(--lg-bezier-smooth) forwards;
+}
+
+/* 5. Button Micro-interactions */
+.toolbarbutton-1 {
+    transition: transform var(--lg-fast) var(--lg-spring), background-color var(--lg-fast) var(--lg-bezier-smooth) !important;
+}
+
+.toolbarbutton-1:hover {
+    transform: translateY(-1px) scale(1.1) !important;
+    background-color: var(--lg-glass-hover) !important;
+}
+
+.toolbarbutton-1:active {
+    transform: translateY(1px) scale(0.95) !important;
+}
+
+/* 6. Content Deck Depth */
+#browser {
+    transition: opacity var(--lg-medium) var(--lg-bezier-smooth) !important;
+}

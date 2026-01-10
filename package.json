@@ -1,0 +1,29 @@
+{
+    "name": "firefox-hype-glass",
+    "version": "1.0.0",
+    "description": "Hyper-optimized Firefox glassmorphism customization pipeline - MS-FAST",
+    "type": "module",
+    "scripts": {
+        "dev": "python3 -m emergent_api.server --reload",
+        "start": "python3 -m emergent_api.server",
+        "gpu-optimize": "fx optimize",
+        "deploy": "fx deploy",
+        "test": "fx test playwright",
+        "audit": "fx diagnostics",
+        "excavate": "fx excavate ."
+    },
+    "dependencies": {
+        "playwright-core": "^1.41.0",
+        "chokidar": "^4.0.3",
+        "pngjs": "^7.0.0",
+        "pixelmatch": "^6.0.0"
+    },
+    "devDependencies": {
+        "tsx": "^4.19.2",
+        "@types/node": "^22.10.5",
+        "typescript": "^5.7.3"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}

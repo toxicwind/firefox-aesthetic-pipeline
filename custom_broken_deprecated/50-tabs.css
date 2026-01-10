@@ -1,0 +1,22 @@
+/* ════════════════════════════════════════════════════════
+   TAB STYLING (v2.0 - Stability Patch)
+   Hiding horizontal tabs without causing layout crashes
+   ════════════════════════════════════════════════════════ */
+
+#TabsToolbar {
+    visibility: collapse !important;
+    height: 0 !important;
+    margin-bottom: -1px !important;
+}
+
+/* Ensure the titlebar buttons are still accessible if needed, 
+   or move them if using GJS to reposition */
+#nav-bar {
+    margin-top: 5px !important;
+}
+
+.tab-background,
+.tab-content,
+.tab-stack {
+    display: none !important;
+}

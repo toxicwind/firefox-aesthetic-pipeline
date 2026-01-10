@@ -1,0 +1,14 @@
+/* ════════════════════════════════════════════════════════
+   CONTENT PANEL STYLING
+   Rounded corners, shadow, dark background
+   ════════════════════════════════════════════════════════ */
+
+#appcontent,
+#tabbrowser-tabbox {
+    margin: 6px 6px 6px 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+    background-color: #1a1a1a !important;
+    border: 1px solid var(--lg-border) !important;
+    overflow: hidden !important;
+}
