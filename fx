@@ -191,6 +191,20 @@ def cmd_server(args):
     run_server(host=args.host, port=args.port, reload=args.reload)
 
 
+def cmd_ambient(args):
+    """Manage background audio"""
+    from emergent_api.ambient_manager import AmbientManager
+    
+    if args.stop:
+        AmbientManager.stop()
+        print("✓ Ambient audio stopped.")
+    elif args.play:
+        success = AmbientManager.play(args.play)
+        if success:
+            print(f"♪ Playing {args.play} flow...")
+        else:
+            print(f"ERROR: Unknown track '{args.play}'. Available: lofi, synth, noise")
+
 def cmd_restart(args):
     """Restart Firefox with optional audit"""
     from emergent_api.crash_manager import CrashManager
@@ -300,6 +314,12 @@ def main():
     restart_p.add_argument("--audit", action="store_true", help="Audit latest crash report before restart")
     restart_p.add_argument("--headless", action="store_true", help="Run in headless mode")
     restart_p.set_defaults(func=cmd_restart)
+
+    # Ambient
+    ambient_p = subparsers.add_parser("ambient", help="Background audio control")
+    ambient_p.add_argument("--play", choices=["lofi", "synth", "noise"], help="Start track")
+    ambient_p.add_argument("--stop", action="store_true", help="Stop all audio")
+    ambient_p.set_defaults(func=cmd_ambient)
 
     args = parser.parse_args()
     args.func(args)
