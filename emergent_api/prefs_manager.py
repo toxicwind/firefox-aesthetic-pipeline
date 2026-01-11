@@ -1,7 +1,9 @@
 from __future__ import annotations
 import shutil
+import subprocess
+import os
 from pathlib import Path
-from typing import Dict, Any, Final
+from typing import Dict, Any, Final, Optional
 from .models import FirefoxProfile
 from .profile_manager import ProfileManager
 
@@ -98,6 +100,69 @@ class PrefsManager:
         ]
         
         user_js.write_text("\n".join(cleaned))
+
+    @staticmethod
+    def auto_detect_gpu() -> str:
+        """Detect primary GPU vendor using lspci"""
+        try:
+            output = subprocess.getoutput("lspci -nn")
+            if "nvidia" in output.lower():
+                return "nvidia"
+            elif "amd" in output.lower() or "ati" in output.lower():
+                return "amd"
+            elif "intel" in output.lower():
+                return "intel"
+        except Exception:
+            pass
+        return "unknown"
+
+    @staticmethod
+    def is_wayland() -> bool:
+        """Check if running under Wayland"""
+        return os.environ.get("WAYLAND_DISPLAY") is not None
+
+    @staticmethod
+    def apply_smart_stability(profile: FirefoxProfile) -> str:
+        """Intelligently apply stability presets based on hardware/environment"""
+        gpu = PrefsManager.auto_detect_gpu()
+        wayland = PrefsManager.is_wayland()
+        
+        prefs = {
+            "widget.wayland.fractional-scale.enabled": True, # Optimized for 146+
+            "nglayout.initialpaint.delay": 5, # Slight delay for stability
+        }
+
+        if gpu == "nvidia":
+            if wayland:
+                prefs.update({
+                    "widget.dmabuf.force-enabled": True,
+                    "gfx.x11-egl.force-enabled": True,
+                    "media.ffmpeg.vaapi.enabled": False,
+                    "dom.webgpu.enabled": False,
+                    "gfx.webrender.compositor": True,
+                })
+                label = "nvidia_wayland_smart"
+            else:
+                prefs.update({
+                    "layers.acceleration.force-enabled": True,
+                    "gfx.webrender.all": True,
+                })
+                label = "nvidia_x11_smart"
+        elif gpu == "amd":
+            prefs.update({
+                "media.ffmpeg.vaapi.enabled": True,
+                "gfx.webrender.all": True,
+                "widget.dmabuf.force-enabled": True if wayland else False,
+            })
+            label = "amd_smart"
+        else:
+            prefs.update({
+                "gfx.webrender.all": True,
+            })
+            label = "generic_smart"
+
+        PrefsManager.apply_prefs(profile, label, prefs)
+        return f"Applied {label} presets for {gpu.upper()} on {'Wayland' if wayland else 'X11'}"
 
     @staticmethod
     def set_baseline(profile: FirefoxProfile) -> None:

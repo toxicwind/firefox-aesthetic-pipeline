@@ -65,7 +65,13 @@ def cmd_prefs(args):
         print("ERROR: Profile not found", file=sys.stderr)
         sys.exit(1)
 
-    if hasattr(args, 'fix_crash') and args.fix_crash:
+    if args.reset_gfx:
+        PrefsManager.reset_stability_prefs(profile)
+        print("✓ Graphics preferences reset to stability defaults")
+    elif hasattr(args, 'auto_fix') and args.auto_fix:
+        msg = PrefsManager.apply_smart_stability(profile)
+        print(f"✓ {msg}")
+    elif hasattr(args, 'fix_crash') and args.fix_crash:
         PrefsManager.enable_wayland_nvidia(profile)
         print("✓ Hardened Wayland/NVIDIA fixes applied (ElementAt fix)")
     elif args.marionette:
@@ -185,6 +191,27 @@ def cmd_server(args):
     run_server(host=args.host, port=args.port, reload=args.reload)
 
 
+def cmd_restart(args):
+    """Restart Firefox with optional audit"""
+    from emergent_api.crash_manager import CrashManager
+    
+    print("Stopping Firefox...")
+    CrashManager.kill_all()
+    
+    if args.audit:
+        print("Auditing recent crashes...")
+        report = CrashManager.audit_latest()
+        if report:
+            print(f"⚠ Detected Crash: {report['reason']}")
+            print(f"  ID: {report['id']}")
+            print(f"  File: {report['path']}")
+        else:
+            print("✓ No pending crashes found.")
+            
+    print("Launching Firefox (MOZ_CRASHREPORTER_DISABLE=1)...")
+    CrashManager.launch_firefox(headless=args.headless)
+    print("✓ Firefox process spawned.")
+
 def main():
     parser = argparse.ArgumentParser(
         prog="fx",
@@ -220,7 +247,9 @@ def main():
     prefs_p.add_argument("--marionette", action="store_true")
     prefs_p.add_argument("--disable-hwaccel", action="store_true")
     prefs_p.add_argument("--wayland-nvidia", action="store_true")
-    prefs_p.add_argument("--fix-crash", action="store_true", help="Apply hardened ElementAt crash fixes")
+    prefs_p.add_argument("--auto-fix", action="store_true", help="Smart hardware-aware stability fix")
+    prefs_p.add_argument("--fix-crash", action="store_true", help="Fix common graphics crashes")
+    prefs_p.add_argument("--reset-gfx", action="store_true", help="Reset graphics prefs to stability defaults")
     prefs_p.add_argument("--preset", choices=["performance", "safe", "wayland", "wayland-nvidia"])
     prefs_p.set_defaults(func=cmd_prefs)
 
@@ -232,7 +261,7 @@ def main():
     # CSS
     css_p = subparsers.add_parser("css", help="CSS operations")
     css_p.add_argument("--profile", help="Profile name")
-    css_p.add_argument("--variant", help="Variant: adaptive, darker, nord")
+    css_p.add_argument("--variant", help="Variant: adaptive, darker, nord, zen, glass")
     css_p.add_argument("--apply-whitesur", metavar="VARIANT")
     css_p.add_argument("--revert", action="store_true")
     css_p.set_defaults(func=cmd_css)
@@ -265,6 +294,12 @@ def main():
     server_p.add_argument("--port", type=int, default=8000)
     server_p.add_argument("--reload", action="store_true")
     server_p.set_defaults(func=cmd_server)
+
+    # Restart
+    restart_p = subparsers.add_parser("restart", help="Kill and restart Firefox")
+    restart_p.add_argument("--audit", action="store_true", help="Audit latest crash report before restart")
+    restart_p.add_argument("--headless", action="store_true", help="Run in headless mode")
+    restart_p.set_defaults(func=cmd_restart)
 
     args = parser.parse_args()
     args.func(args)

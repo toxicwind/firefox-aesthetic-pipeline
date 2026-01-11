@@ -1,0 +1,844 @@
+AdapterDeviceID: 0x2204
+AdapterDriverVendor: nvidia/unknown
+AdapterDriverVersion: 590.48.1.0
+AdapterVendorID: 0x10de
+AvailablePageFile: 94895190016
+AvailablePhysicalMemory: 88253493248
+AvailableSwapMemory: 129101578240
+AvailableVirtualMemory: 99349585920
+BackgroundTaskMode: 0
+BuildID: 20251211125526
+ContentSandboxCapabilities: 119
+ContentSandboxCapable: 1
+ContentSandboxLevel: 6
+CrashTime: 1768077237
+DOMFissionEnabled: 1
+DOMIPCEnabled: 1
+DesktopEnvironment: gnome
+EMCheckCompatibility: true
+EventLoopNestingLevel: 1
+GpuSandboxLevel: 0
+GraphicsNumActiveRenderers: 1
+GraphicsNumRenderers: 1
+HeadlessMode: 0
+InstallTime: 1767847518
+IsWayland: 1
+LastStartupWasCrash: 0
+LinuxMemoryPSI: 0,
+0,
+0,
+42549696,
+0,
+0,
+0,
+40943252
+LinuxUnderMemoryPressure: 0
+MozCrashReason: ElementAt(aIndex = 0, aLength = 0)
+NimbusEnrollments: semantic-history-search-lab-experiment:semantic-search
+Notes: Nobara Linux 43 (KDE Plasma Desktop Edition)-L1010-W0000010-T01) WR! WR+ EGL? EGL- GL Context? GL Context+ 
+ProductID: {ec8030f7-c20a-464f-9b0e-13a3a9e97384
+}
+ProductName: Firefox
+RDDProcessStatus: Running
+ReleaseChannel: release
+SafeMode: 0
+SecondsSinceLastCrash: 573
+StartupCacheValid: 1
+StartupCrash: 0
+StartupTime: 1768076674
+SubmittedFrom: Client
+TelemetryEnvironment: {
+    "build": {
+        "applicationId": "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}",
+        "applicationName": "Firefox",
+        "architecture": "x86-64",
+        "buildId": "20251211125526",
+        "version": "146.0",
+        "vendor": "Mozilla",
+        "displayVersion": "146.0",
+        "platformVersion": "146.0",
+        "xpcomAbi": "x86_64-gcc3",
+        "updaterAvailable": false
+    },
+    "partner": {
+        "distributionId": "fedora",
+        "distributionVersion": "1.0",
+        "partnerId": null,
+        "distributor": "fedora",
+        "distributorChannel": "fedora",
+        "partnerNames": [
+            "fedora"
+        ]
+    },
+    "system": {
+        "memoryMB": 128724,
+        "virtualMaxMB": null,
+        "cpu": {
+            "count": 20,
+            "cores": 10,
+            "pcount": 10,
+            "mcount": 0,
+            "ecount": 0,
+            "vendor": "GenuineIntel",
+            "name": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+            "family": 6,
+            "model": 165,
+            "stepping": 5,
+            "l2cacheKB": 256,
+            "l3cacheKB": 20480,
+            "speedMHz": 5300,
+            "extensions": [
+                "hasMMX",
+                "hasSSE",
+                "hasSSE2",
+                "hasSSE3",
+                "hasSSSE3",
+                "hasSSE4_1",
+                "hasSSE4_2",
+                "hasAVX",
+                "hasAVX2",
+                "hasAES"
+            ]
+        },
+        "os": {
+            "name": "Linux",
+            "version": "6.18.2-200.nobara.fc43.x86_64",
+            "locale": "en-US",
+            "distro": "Nobara",
+            "distroVersion": "43"
+        },
+        "hdd": {
+            "profile": {
+                "model": null,
+                "revision": null,
+                "type": null
+            },
+            "binary": {
+                "model": null,
+                "revision": null,
+                "type": null
+            },
+            "system": {
+                "model": null,
+                "revision": null,
+                "type": null
+            }
+        },
+        "gfx": {
+            "DWriteEnabled": null,
+            "ContentBackend": "Skia",
+            "Headless": false,
+            "TargetFrameRate": 60,
+            "textScaleFactor": 1,
+            "adapters": [
+                {
+                    "description": "NVIDIA GeForce RTX 3090/PCIe/SSE2",
+                    "vendorID": "0x10de",
+                    "deviceID": "0x2204",
+                    "subsysID": null,
+                    "RAM": 0,
+                    "driver": null,
+                    "driverVendor": "nvidia/unknown",
+                    "driverVersion": "590.48.1.0",
+                    "driverDate": null,
+                    "GPUActive": true
+                }
+            ],
+            "monitors": [
+                {
+                    "screenWidth": 2560,
+                    "screenHeight": 1440,
+                    "defaultCSSScaleFactor": 1,
+                    "contentsScaleFactor": 1
+                },
+                {
+                    "screenWidth": 2560,
+                    "screenHeight": 1440,
+                    "defaultCSSScaleFactor": 1,
+                    "contentsScaleFactor": 1
+                }
+            ],
+            "features": {
+                "compositor": "webrender",
+                "hwCompositing": {
+                    "status": "force_enabled"
+                },
+                "gpuProcess": {
+                    "status": "unused"
+                },
+                "webrender": {
+                    "status": "force_enabled"
+                },
+                "wrCompositor": {
+                    "status": "force_enabled"
+                },
+                "openglCompositing": {
+                    "status": "force_enabled"
+                },
+                "omtp": {
+                    "status": "unused"
+                }
+            }
+        },
+        "appleModelId": null,
+        "hasWinPackageId": null
+    },
+    "settings": {
+        "blocklistEnabled": true,
+        "e10sEnabled": true,
+        "e10sMultiProcesses": 8,
+        "fissionEnabled": true,
+        "locale": "en-US",
+        "intl": {
+            "requestedLocales": [
+                "en-US"
+            ],
+            "availableLocales": [
+                "en-CA",
+                "en-GB",
+                "en-US"
+            ],
+            "appLocales": [
+                "en-US",
+                "en-CA",
+                "en-GB"
+            ],
+            "systemLocales": [
+                "en-US"
+            ],
+            "regionalPrefsLocales": [
+                "en-US"
+            ],
+            "acceptLanguages": [
+                "en-US",
+                "en"
+            ]
+        },
+        "update": {
+            "channel": "release",
+            "enabled": false,
+            "autoDownload": false,
+            "background": false
+        },
+        "userPrefs": {
+            "browser.newtabpage.enabled": false,
+            "browser.shell.checkDefaultBrowser": false,
+            "browser.search.region": "US",
+            "browser.urlbar.autoFill": true,
+            "browser.urlbar.autoFill.adaptiveHistory.enabled": false,
+            "browser.urlbar.dnsResolveSingleWordsAfterSearch": 0,
+            "browser.urlbar.suggest.quicksuggest.sponsored": true,
+            "browser.urlbar.suggest.searches": false,
+            "devtools.chrome.enabled": true,
+            "devtools.debugger.remote-enabled": true,
+            "dom.max_script_run_time": 0,
+            "extensions.enabledScopes": 5,
+            "extensions.formautofill.addresses.enabled": false,
+            "extensions.formautofill.creditCards.enabled": false,
+            "extensions.update.enabled": false,
+            "extensions.update.url": "http://%(server)s/extensions-dummy/updateURL",
+            "extensions.update.background.url": "http://%(server)s/extensions-dummy/updateBackgroundURL",
+            "general.config.filename": "<set>",
+            "gfx.webrender.all": true,
+            "layers.acceleration.force-enabled": true,
+            "media.gmp-manager.lastCheck": 1768071748,
+            "media.gmp-manager.lastEmptyCheck": 1768071748,
+            "network.http.microsoft-entra-sso.enabled": false,
+            "network.trr.strict_native_fallback": false,
+            "privacy.resistFingerprinting": false,
+            "signon.management.page.breach-alerts.enabled": false,
+            "signon.autofillForms": false,
+            "signon.rememberSignons": false,
+            "widget.content.gtk-high-contrast.enabled": true
+        },
+        "sandbox": {
+            "effectiveContentProcessLevel": 6,
+            "contentWin32kLockdownState": 3
+        },
+        "addonCompatibilityCheckEnabled": true,
+        "isDefaultBrowser": false,
+        "defaultSearchEngine": "google-b-1-d",
+        "defaultSearchEngineData": {
+            "loadPath": "[app]google",
+            "name": "Google",
+            "submissionURL": "https://www.google.com/search?client=firefox-b-1-d&q="
+        }
+    },
+    "profile": {
+        "creationDate": 20361,
+        "firstUseDate": 20361
+    },
+    "addons": {
+        "activeAddons": {
+            "formautofill@mozilla.org": {
+                "version": "1.0.1",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": null,
+                "name": "Form Autofill",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "newtab@mozilla.org": {
+                "version": "146.1.0",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "",
+                "name": "New Tab",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "pictureinpicture@mozilla.org": {
+                "version": "1.0.0",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Fixes for web compatibility with Picture-in-Picture",
+                "name": "Picture-In-Picture",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "addons-search-detection@mozilla.com": {
+                "version": "3.0.0",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "",
+                "name": "Add-ons Search Detection",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "webcompat@mozilla.org": {
+                "version": "146.13.0",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Urgent post-release fixes for web compatibility.",
+                "name": "Web Compatibility Interventions",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "data-leak-blocker@mozilla.com": {
+                "version": "144.0.0",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "",
+                "name": "Data Leak Blocker",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "ipp-activator@mozilla.com": {
+                "version": "0.1",
+                "scope": 4,
+                "type": "extension",
+                "updateDay": 0,
+                "isSystem": true,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "A system add-on to activate IPP in 143",
+                "name": "IPP Activator",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 0,
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "langpack-en-GB@firefox.mozilla.org": {
+                "version": "146.0.20251217.121356",
+                "scope": 1,
+                "type": "locale",
+                "updateDay": 20451,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Firefox Language Pack for English (GB) (en-GB)",
+                "name": "Language: English (GB)",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "langpack-en-CA@firefox.mozilla.org": {
+                "version": "146.0.20251217.121356",
+                "scope": 1,
+                "type": "locale",
+                "updateDay": 20451,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Firefox Language Pack for English (CA) (en-CA)",
+                "name": "Language: English (CA)",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{762f9885-5a13-4abd-9c77-433dcd38b8fd}": {
+                "version": "3.0.0.18",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Returns ability to see dislikes",
+                "name": "Return YouTube Dislike",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "{036a55b4-5e72-4d05-a06c-cba2dfcc134a}": {
+                "version": "10.1.1.1",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Translate your page in real time using Google or Yandex.",
+                "name": "TWP - Translate Web Pages",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "{E6C93316-271E-4b3d-8D7E-FE11B4350AEB}": {
+                "version": "6.3",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Always on Top",
+                "name": "Always on Top",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,0]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "jid1-xUfzOsOFlzSOXg@jetpack": {
+                "version": "5.24.8",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "A suite of modules that enhance your Reddit browsing experience",
+                "name": "Reddit Enhancement Suite",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{05eccdd4-6165-4350-88d3-55d3730d7b7e}": {
+                "version": "1.0.2",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Delete all Cookies For Tab",
+                "name": "Delete all Cookies For Tab",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,0]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{f45e3e06-65ee-4000-b941-cf2968eaa19a}": {
+                "version": "1.6.0",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Image Upload addon for firefox",
+                "name": "Imgur-Uploader",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,0]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{024dd701-1855-47ee-b031-7b68e57c82c2}": {
+                "version": "2.10.0",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20361,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Lets you open, copy or bookmark multiple links at the same time.",
+                "name": "Linkclump",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,0]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{0b457cAA-602d-484a-8fe7-c1d894a011ba}": {
+                "version": "1.12.18",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20366,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Take FULL webpage screenshots. Capture, edit and save them to PDF/JPEG/GIF/PNG, upload, print, send ",
+                "name": "Take Webpage Screenshots Entirely - FireShot",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20366,
+                "signedState": 2,
+                "signedTypes": "[2,0]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "chrome-gnome-shell@gnome.org": {
+                "version": "12.1",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20375,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "This extension provides integration with GNOME Shell and the corresponding extensions repository htt",
+                "name": "GNOME Shell integration",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "{a8f179db-7b51-486b-981a-becea71dbb99}": {
+                "version": "1.3.2",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20406,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Automatically groups tabs opened from an existing tab that isn't pinned.",
+                "name": "Smart Tab Groups",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20406,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "firefox@tampermonkey.net": {
+                "version": "5.4.1",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20419,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Change the web at will with userscripts",
+                "name": "Tampermonkey",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "uBlock0@raymondhill.net": {
+                "version": "1.68.0",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20425,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Finally, an efficient blocker. Easy on CPU and memory.",
+                "name": "uBlock Origin",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20385,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "{2e5ff8c8-32fe-46d0-9fc8-6b8986621f3c}": {
+                "version": "8.4.0",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20430,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "A powerful reverse image search tool, with support for various search engines, such as Google, Bing,",
+                "name": "Search by Image",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "webextension@metamask.io": {
+                "version": "13.11.2",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20431,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "The world's most trusted crypto wallet",
+                "name": "MetaMask",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": false,
+                "quarantineIgnoredByUser": false
+            },
+            "sponsorBlocker@ajay.app": {
+                "version": "6.1.2",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20439,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Skip sponsorships, subscription begging and more on YouTube videos. Report sponsors on videos you wa",
+                "name": "SponsorBlock for YouTube - Skip Sponsorships",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "{446900e4-71c2-419f-a6a7-df9c091e268b}": {
+                "version": "2025.12.0",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20439,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "At home, at work, or on the go, Bitwarden easily secures all your passwords, passkeys, and sensitive",
+                "name": "Bitwarden Password Manager",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            },
+            "danabok16@gmail.com": {
+                "version": "18.0.7",
+                "scope": 1,
+                "type": "extension",
+                "updateDay": 20460,
+                "isSystem": false,
+                "isWebExtension": true,
+                "multiprocessCompatible": true,
+                "blocklisted": false,
+                "description": "Group YouTube subscriptions into YouTube folder. Video Deck for Youtube. Mark as watched videos. Fil",
+                "name": "PocketTube: Youtube Subscription Manager",
+                "userDisabled": false,
+                "appDisabled": false,
+                "foreignInstall": false,
+                "hasBinaryComponents": false,
+                "installDay": 20361,
+                "signedState": 2,
+                "signedTypes": "[2,1]",
+                "quarantineIgnoredByApp": true,
+                "quarantineIgnoredByUser": false
+            }
+        },
+        "theme": {
+            "id": "{7efc2a80-496f-49b1-88db-4ddd7d312757}",
+            "blocklisted": false,
+            "description": null,
+            "name": "Kanagawa Wave",
+            "userDisabled": false,
+            "appDisabled": false,
+            "version": "2.3",
+            "scope": 1,
+            "foreignInstall": false,
+            "hasBinaryComponents": false,
+            "installDay": 20361,
+            "updateDay": 20361,
+            "signedState": 2,
+            "signedTypes": "[2,1]"
+        },
+        "activeGMPlugins": {}
+    },
+    "experiments": {
+        "semantic-history-search-lab-experiment": {
+            "branch": "semantic-search",
+            "type": "nimbus-rollout"
+        }
+    },
+    "services": {
+        "accountEnabled": true,
+        "syncEnabled": false
+    }
+}
+Throttleable: 1
+TotalPageFile: 292041162752
+TotalPhysicalMemory: 134976684032
+URL: http: //127.0.0.1:35100/
+UptimeTS: 562.48168894
+UtilityProcessStatus: Running
+Vendor: Mozilla
+Version: 146.0
+useragent_locale: en-US
+This report also contains technical information about the state of the application when it crashed.
