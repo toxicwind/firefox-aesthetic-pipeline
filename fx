@@ -193,6 +193,67 @@ def cmd_server(args):
     run_server(host=args.host, port=args.port, reload=args.reload)
 
 
+def cmd_checkpoint(args):
+    """Commit current progress to git"""
+    from emergent_api.git_manager import GitManager
+    state_file = Path("/home/toxic/development/chronos/.chronos/repos/69c40abcae27/state.json")
+    print("Staging and committing all changes...")
+    result = GitManager.commit_cycle(state_file)
+    print(result)
+
+def cmd_bench(args):
+    """Run performance benchmark"""
+    from emergent_api.benchmark_manager import BenchmarkManager
+    print(f"Starting cold benchmark (duration={args.duration}s)...")
+    results = BenchmarkManager.run_benchmark(duration=args.duration)
+    
+    if "error" in results:
+        print(f"ERROR: {results['error']}")
+    else:
+        print("\n--- Benchmark Results ---")
+        print(f"Startup Latency: {results['startup_latency_s']}s")
+        print(f"Peak CPU: {results['peak_cpu_pct']}%")
+        print(f"Peak Memory: {results['peak_mem_mb']} MB")
+
+def cmd_sanitize(args):
+    """Sanitize Firefox profile caches"""
+    from emergent_api.sanitizer_manager import SanitizerManager
+    profile = ProfileManager.find_profile(args.profile)
+    if not profile:
+        print("ERROR: Profile not found", file=sys.stderr)
+        sys.exit(1)
+        
+    print(f"Sanitizing profile: {profile.name}...")
+    size_bytes, cleared = SanitizerManager.sanitize_profile(profile)
+    
+    if cleared:
+        size_mb = round(size_bytes / (1024 * 1024), 2)
+        print(f"✓ Freed {size_mb} MB")
+        print(f"✓ Targets cleared: {', '.join(cleared)}")
+    else:
+        print("✓ Profile is already clean.")
+
+def cmd_stats(args):
+    """Report Firefox telemetry and hardware usage"""
+    from emergent_api.telemetry_manager import TelemetryManager
+    report = TelemetryManager.report()
+    
+    proc = report["proc"]
+    gpu = report["gpu"]
+    
+    print("--- Firefox Telemetry ---")
+    if proc["count"] > 0:
+        print(f"Processes: {proc['count']}")
+        print(f"Total CPU: {proc['cpu']}%")
+        print(f"Total RSS: {proc['mem_mb']} MB")
+    else:
+        print("Status: Inactive (No processes found)")
+        
+    print(f"\n--- GPU ({gpu['vendor']}) ---")
+    print(f"GPU Utilization: {gpu['gpu_util']}")
+    if "mem_used" in gpu:
+        print(f"VRAM Used: {gpu['mem_used']} ({gpu['mem_util']})")
+
 def cmd_drift(args):
     """Detect drift against baselines"""
     from emergent_api.forensics_manager import ForensicsManager
@@ -357,6 +418,24 @@ def main():
     drift_p = subparsers.add_parser("drift", help="Detect theme/prefs drift")
     drift_p.add_argument("--profile", help="Profile name")
     drift_p.set_defaults(func=cmd_drift)
+
+    # Stats
+    stats_p = subparsers.add_parser("stats", help="Production telemetry")
+    stats_p.set_defaults(func=cmd_stats)
+
+    # Sanitize
+    sanitize_p = subparsers.add_parser("sanitize", help="Clean profile caches")
+    sanitize_p.add_argument("--profile", help="Profile name")
+    sanitize_p.set_defaults(func=cmd_sanitize)
+
+    # Bench
+    bench_p = subparsers.add_parser("bench", help="Run startup benchmarks")
+    bench_p.add_argument("--duration", type=int, default=5, help="Sampling duration (s)")
+    bench_p.set_defaults(func=cmd_bench)
+
+    # Checkpoint
+    checkpoint_p = subparsers.add_parser("checkpoint", help="Git commit current cycle")
+    checkpoint_p.set_defaults(func=cmd_checkpoint)
 
     args = parser.parse_args()
     args.func(args)
