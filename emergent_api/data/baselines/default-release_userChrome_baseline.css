@@ -1,0 +1,40 @@
+/* * LIQUID MONTEREY (IVE-WINDOWS HYBRID)
+ * Kernel: WhiteSur Monterey
+ */
+@import "other/white-sur-monterey.css";
+
+:root {
+    --lg-glass: rgba(25, 25, 25, 0.97) !important;
+    --lg-blur: blur(60px) saturate(210%) !important;
+    --content-roundness: 12px !important;
+    --window-control-offset: 12px;
+}
+
+/* Deep Transparency & Hardware Blur */
+#main-window, #navigator-toolbox, #sidebar-box, .tab-background {
+    background: transparent !important;
+    backdrop-filter: var(--lg-blur) !important;
+}
+
+/* WINDOWS 10 POSTURE: Right-Side Absolute Positioning */
+.titlebar-buttonbox-container {
+    position: fixed !important;
+    display: block !important;
+    top: 0 !important;
+    right: 0 !important;
+    height: 40px !important;
+    z-index: 9999 !important;
+}
+
+.titlebar-buttonbox {
+    appearance: none !important;
+    margin-right: var(--window-control-offset) !important;
+}
+
+/* Navbar displacement to prevent button collision */
+#nav-bar {
+    margin-right: 140px !important;
+}
+
+/* Sidebar Verticality */
+#sidebar-header { display: none !important; }

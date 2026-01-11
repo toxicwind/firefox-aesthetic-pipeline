@@ -185,4 +185,12 @@ class PrefsManager:
         
         baseline_path = baseline_dir / f"{profile.name}_baseline.js"
         shutil.copy2(user_js, baseline_path)
-        print(f"✅ Baselined profile '{profile.name}' to {baseline_path}")
+        print(f"✅ Baselined user.js for '{profile.name}' to {baseline_path}")
+
+        # Baseline userChrome.css
+        chrome_dir = ProfileManager.get_chrome_dir(profile)
+        user_chrome = chrome_dir / "userChrome.css"
+        if user_chrome.exists():
+            baseline_css = baseline_dir / f"{profile.name}_userChrome_baseline.css"
+            shutil.copy2(user_chrome, baseline_css)
+            print(f"✅ Baselined userChrome.css for '{profile.name}' to {baseline_css}")

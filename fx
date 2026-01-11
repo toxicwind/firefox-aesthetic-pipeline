@@ -83,6 +83,8 @@ def cmd_prefs(args):
     elif args.wayland_nvidia:
         PrefsManager.enable_wayland_nvidia(profile)
         print("✓ Wayland NVIDIA enabled")
+    elif args.baseline:
+        PrefsManager.set_baseline(profile)
     elif args.preset:
         toggle_prefs(profile, args.preset)
         print(f"✓ Preset applied: {args.preset}")
@@ -191,6 +193,35 @@ def cmd_server(args):
     run_server(host=args.host, port=args.port, reload=args.reload)
 
 
+def cmd_drift(args):
+    """Detect drift against baselines"""
+    from emergent_api.forensics_manager import ForensicsManager
+    profile = ProfileManager.find_profile(args.profile)
+    if not profile:
+        print("ERROR: Profile not found", file=sys.stderr)
+        sys.exit(1)
+        
+    print(f"Auditing drift for profile: {profile.name}...")
+    drift_report = ForensicsManager.audit_drift(profile)
+    if not drift_report:
+        print("✓ No baselines found. Run --set-baseline first.")
+        return
+        
+    found_any = False
+    for filename, diff_lines in drift_report.items():
+        if diff_lines:
+            found_any = True
+            print(f"\n[DRIFT] {filename}:")
+            for line in diff_lines[:10]: # Cap output
+                print(f"  {line.strip()}")
+            if len(diff_lines) > 10:
+                print(f"  ... ({len(diff_lines)-10} more lines)")
+        else:
+            print(f"✓ {filename}: No drift.")
+            
+    if not found_any:
+        print("✓ System is stable and matched to baseline.")
+
 def cmd_ambient(args):
     """Manage background audio"""
     from emergent_api.ambient_manager import AmbientManager
@@ -264,6 +295,7 @@ def main():
     prefs_p.add_argument("--auto-fix", action="store_true", help="Smart hardware-aware stability fix")
     prefs_p.add_argument("--fix-crash", action="store_true", help="Fix common graphics crashes")
     prefs_p.add_argument("--reset-gfx", action="store_true", help="Reset graphics prefs to stability defaults")
+    prefs_p.add_argument("--baseline", action="store_true", help="Set current prefs as baseline")
     prefs_p.add_argument("--preset", choices=["performance", "safe", "wayland", "wayland-nvidia"])
     prefs_p.set_defaults(func=cmd_prefs)
 
@@ -320,6 +352,11 @@ def main():
     ambient_p.add_argument("--play", choices=["lofi", "synth", "noise"], help="Start track")
     ambient_p.add_argument("--stop", action="store_true", help="Stop all audio")
     ambient_p.set_defaults(func=cmd_ambient)
+
+    # Drift
+    drift_p = subparsers.add_parser("drift", help="Detect theme/prefs drift")
+    drift_p.add_argument("--profile", help="Profile name")
+    drift_p.set_defaults(func=cmd_drift)
 
     args = parser.parse_args()
     args.func(args)
