@@ -193,6 +193,14 @@ def cmd_server(args):
     run_server(host=args.host, port=args.port, reload=args.reload)
 
 
+def cmd_dashboard(args):
+    """Generate web dashboard"""
+    from emergent_api.dashboard_manager import DashboardManager
+    state_file = Path("/home/toxic/development/chronos/.chronos/repos/69c40abcae27/state.json")
+    output_file = Path(__file__).parent / "dashboard.html"
+    result = DashboardManager.generate_dashboard(state_file, output_file)
+    print(result)
+
 def cmd_checkpoint(args):
     """Commit current progress to git"""
     from emergent_api.git_manager import GitManager
@@ -436,6 +444,10 @@ def main():
     # Checkpoint
     checkpoint_p = subparsers.add_parser("checkpoint", help="Git commit current cycle")
     checkpoint_p.set_defaults(func=cmd_checkpoint)
+
+    # Dashboard
+    dash_p = subparsers.add_parser("dashboard", help="Generate HTML dashboard")
+    dash_p.set_defaults(func=cmd_dashboard)
 
     args = parser.parse_args()
     args.func(args)
